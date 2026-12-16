@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Email mockup generator (Gmail & Outlook)</title>
+<meta name="claude:search" content="Gmail and Outlook email mockup generator with a platform switch. Enter senders, times and message text, pick a light or dark theme, and get a screenshot that looks like a Gmail or Outlook thread, with one-tap sharing. Similar to fake email screenshot and chat mockup makers.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Open+Sans:wght@400;600&family=Carlito:wght@400;700&family=Roboto:wght@400;500&display=swap">
+<style>
+:root{--pg:#f6f7f9;--pn:#fff;--tx:#1d2125;--mu:#5d6670;--bd:#d9dde2;--ac:#1a73e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#121315;--pn:#1c1d20;--tx:#e8eaed;--mu:#9aa0a6;--bd:#34363a;--ac:#8ab4f8}}
+:root[data-theme="dark"]{--pg:#121315;--pn:#1c1d20;--tx:#e8eaed;--mu:#9aa0a6;--bd:#34363a;--ac:#8ab4f8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--tx);font:14px/1.45 Roboto,Arial,sans-serif}
+.app{display:grid;grid-template-columns:360px 1fr;gap:20px;padding:20px;max-width:1500px;margin:0 auto}
+@media(max-width:900px){.app{grid-template-columns:1fr;padding:12px}}
+.ed{background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:16px;align-self:start}
+.ed h1{font-size:17px;margin:0 0 12px;font-weight:500}
+.ed label{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px}
+.ed input[type=text],.ed input[type=number],.ed textarea{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:transparent;color:var(--tx);font:inherit}
+.ed textarea{min-height:92px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.seg{display:flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;background:transparent;color:var(--tx);padding:8px 4px;cursor:pointer;font:inherit;font-size:13px}
+.seg button.on{background:var(--ac);color:#fff}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px}
+.msg{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-top:12px}
+.msg .top{display:flex;justify-content:space-between;align-items:center;font-weight:500}
+.msg input[type=color]{width:100%;height:34px;padding:2px;border:1px solid var(--bd);border-radius:8px;background:transparent}
+.btn{border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:500}
+.btn.sm{padding:3px 8px;font-size:12px}
+.btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pv{min-width:0}
+.pvbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--mu);font-size:13px}
+.wrap{overflow:auto;border-radius:10px}
+#stage{width:max-content}
+/* ---- Gmail kartica (px na 800px sirine, kao na originalnom screenshotu) ---- */
+.gm{background:var(--bg);color:var(--tx);font-family:Inter,"Google Sans",Roboto,Arial,sans-serif;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+.gm .sr{height:64px;display:flex;align-items:center;padding:0 32px;gap:22px;border-bottom:1px solid var(--ln);font-size:22px;color:var(--mu2);flex:none}
+.gm .tb{position:relative;height:72px;border-bottom:1px solid var(--ln);flex:none}
+.gm .tb>*{position:absolute;top:24px}
+.gm .tb .dv{top:21px;width:1px;height:30px;background:var(--ln)}
+.gm .sj{display:flex;align-items:center;padding:30px 38px 28px;flex:none}
+.gm .sj h2{margin:0;font-size:31px;line-height:37px;font-weight:400;letter-spacing:-.2px}
+.gm .chip{margin-left:18px;background:var(--chip);color:var(--mu);border-radius:4px;height:26px;padding:0 9px;font-size:18px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.gm .m{display:flex;gap:13px;padding:0 36px}
+.gm .m:first-of-type{margin-top:-12px}
+.gm .av{width:48px;height:48px;border-radius:50%;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none}
+.gm .mc{flex:1;min-width:0}
+.gm .hd{display:flex;align-items:center;height:48px}
+.gm .who{flex:1;min-width:0}
+.gm .nm{font-size:21px;line-height:24px;font-weight:600;margin-top:-1px}
+.gm .to{font-size:16px;line-height:20px;color:var(--mu);margin-top:6px;display:flex;align-items:center;gap:2px}
+.gm .tm{font-size:17px;color:var(--mu)}
+.gm .ic{display:flex;margin-left:21px}
+.gm .bd{margin-top:26px;font-size:24px;line-height:36px;overflow-wrap:anywhere}
+.gm .bd p{margin:0 0 14px}.gm .bd p:last-child{margin:0}
+.gm .hr{height:1px;background:var(--ln);margin:44px 36px 22px;flex:none}
+.gm .ft{display:flex;gap:15px;padding:0 36px 46px;margin-top:auto;padding-top:40px}
+.gm .pill{height:43px;border:1px solid var(--pill);border-radius:22px;display:flex;align-items:center;gap:10px;padding:0 16px 0 20px;font-size:17px;color:var(--tx)}
+.m-outlook .go,.m-gmail .oo{display:none}
+.m-outlook [data-v=classic]{display:none}
+.ol{background:var(--bg);color:var(--tx);font-family:"Segoe UI Variable Text","Segoe UI",Selawik,"Open Sans",system-ui,sans-serif;padding-bottom:31px;-webkit-font-smoothing:antialiased}
+.ol .sj{padding:26px 0 23px 39px;font-size:24px;line-height:28px}
+.ol .cd{position:relative;background:var(--cd);border-radius:8px;box-shadow:var(--sh);padding:23px 20px 43px 86px}
+.ol .cd.f{padding-bottom:26px}
+.ol .cdw{margin:0 27px 0 19px}
+.ol .tabs{position:relative;height:53px;font-size:17px;line-height:24px}
+.ol .tabs span{position:absolute;top:16px}
+.ol .tabs u{position:absolute;left:82px;top:41px;width:73px;height:2px;background:var(--ul);border-radius:1px}
+.ol .rb{position:relative;height:49px;margin:0 9px 0 13px;background:var(--cd);border-radius:8px;box-shadow:var(--sh);font-size:17px;line-height:24px}
+.ol .rb i{position:absolute;top:13px;display:flex;font-style:normal}
+.ol .rb .rt{position:absolute;top:13px}
+.ol .rb .hl{position:absolute;left:227px;top:5px;width:126px;height:39px;background:var(--hl);border-radius:4px}
+.ol .rb b{position:absolute;top:12px;width:1px;height:26px;background:var(--ln)}
+.ol .oa{position:absolute;left:21px;top:23px;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.ol .nm2{font-size:16px;line-height:22px;font-weight:600;padding-right:380px}
+.ol .ot{font-size:15px;line-height:20px;margin-top:7px;color:var(--mu)}
+.ol .od{position:absolute;right:16px;top:51px;font-size:15px;line-height:20px;color:var(--mu)}
+.ol .cd i{position:absolute;top:21px;display:flex;font-style:normal}
+.ol .vd{position:absolute;top:20px;width:1px;height:26px;background:var(--ln)}
+.ol .ob2{margin-top:31px;font-size:17.5px;line-height:23px}
+.ol .ob2 p{margin:0 0 20px}.ol .ob2 p:last-child{margin:0}
+.ol .mo{margin:20px 0 0 5px;width:40px;height:14px;background:var(--ch);border-radius:2px;display:flex;gap:4px;align-items:center;justify-content:center}
+.ol .mo u{display:block;width:2px;height:2px;border-radius:50%;background:var(--mu)}
+
+
+.ol .bt{display:flex;gap:5px;margin-top:20px}
+.ol .pb{height:34px;border:1px solid var(--ln);border-radius:4px;display:flex;align-items:center;gap:8px;padding:0 15px 0 18px;font-size:15px}
+/* modal */
+#md{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+#md.on{display:flex}
+#md .bx{background:var(--pn);border-radius:12px;padding:14px;max-width:min(96vw,980px);max-height:94vh;display:flex;flex-direction:column;gap:10px}
+#md img{max-width:100%;max-height:68vh;object-fit:contain;border-radius:6px;border:1px solid var(--bd)}
+#md small{color:var(--mu)}
+.sh{display:flex;flex-wrap:wrap;gap:8px}.sh button{border:0;border-radius:20px;padding:8px 14px;color:#fff;font:500 13px Roboto,Arial,sans-serif;cursor:pointer}
+</style>
+</head>
+<body class="m-gmail">
+<div class="app">
+ <section class="ed">
+  <h1>Email generator</h1>
+  <label>Platform</label>
+  <div class="seg" id="plat"><button data-m="gmail" class="on">Gmail</button><button data-m="outlook">Outlook</button></div>
+  <label>Theme</label>
+  <div class="seg" id="theme"><button data-v="light" class="on">Light</button><button data-v="dark">Dark</button><button data-v="classic">Dark (classic)</button></div>
+  <div class="row">
+   <div><label>Width (px)</label><input type="number" id="width" min="500" max="1400" value="800"></div>
+   <div><label>Min height (px)</label><input type="number" id="minh" min="0" max="3000" value="1000"></div>
+  </div>
+  <div class="oo"><label>Message text zoom (%)</label><input type="number" id="zoomo" min="80" max="250" value="110"></div>
+  <div class="chk"><input type="checkbox" id="showTop" checked><span>Top bars (Gmail search / Outlook ribbon)</span></div>
+  <div class="chk oo"><input type="checkbox" id="newest" checked><span>Newest message on top</span></div>
+  <div class="chk"><input type="checkbox" id="showBtns" checked><span>Reply / Forward buttons</span></div>
+  <div class="go"><label>Search text</label><input type="text" id="search" value="Search mail"></div>
+  <label>Subject</label><input type="text" id="subject" value="Reference request">
+  <div class="go"><label>Label (empty = none)</label><input type="text" id="label" value="Inbox"></div>
+  <div id="msgs"></div>
+  <div class="btns">
+   <button class="btn" id="add">+ Add message</button>
+   <button class="btn pri" id="shot">Create screenshot</button>
+  </div>
+ </section>
+ <section class="pv">
+  <div class="pvbar"><span>Live preview</span><span id="zl"></span></div>
+  <div class="wrap" id="wrap"><div id="stage"><div class="gm" id="card"></div></div></div>
+ </section>
+</div>
+<div id="md"><div class="bx"><img id="img" alt="Screenshot"><div class="btns" style="margin:0"><button class="btn pri" id="nat">Share…</button><button class="btn" id="cp">Copy image</button><button class="btn" id="cl">Close</button></div><div class="sh" id="sh"></div><small id="st">Right-click or long-press the image → Save image. Share links can’t attach pictures, so the buttons copy the image first – then just paste it into the post.</small></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PAL=['#1a8a7a','#1a56db','#a142f4','#e8710a','#188038','#d93025'];
+const OP=['#8cc9bf','#a9bff0','#d69ca5','#c9b8ea','#f2c48d','#9fd3a5'];
+const TH={
+ light:{bg:'#ffffff',tx:'#1f1f1f',mu:'#444746',mu2:'#5f6368',ln:'#e3e3e3',ic:'#444746',chip:'#e8eaed',pill:'#c4c7c5'},
+ dark:{bg:'#131314',tx:'#e3e3e3',mu:'#c4c7c5',mu2:'#9aa0a6',ln:'#2d2f31',ic:'#c4c7c5',chip:'#37393b',pill:'#8e918f'},
+ classic:{bg:'#202124',tx:'#e8eaed',mu:'#bdc1c6',mu2:'#9aa0a6',ln:'#3c4043',ic:'#bdc1c6',chip:'#3c4043',pill:'#5f6368'}
+};
+const I={
+ back:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+ archive:'<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M12 11v6m-3-3 3 3 3-3"/>',
+ spam:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+ trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>',
+ mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ task:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+ folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+ tag:'<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".6" fill="currentColor"/>',
+ more:'<circle cx="12" cy="5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/>',
+ search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+ star:'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/>',
+ reply:'<path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>',
+ fwd:'<path d="m15 14 5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/>',
+ chev:'<path d="m6 9 6 6 6-6"/>',
+ x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+ replyall:'<path d="M7 17 2 12l5-5"/><path d="M12 17 7 12l5-5"/><path d="M22 18v-2a4 4 0 0 0-4-4H7"/>',
+ apps:'<rect x="3" y="3" width="18" height="18" rx="4"/><rect x="7" y="7" width="3.2" height="3.2" rx="1"/><rect x="13.8" y="7" width="3.2" height="3.2" rx="1"/><rect x="7" y="13.8" width="3.2" height="3.2" rx="1"/><rect x="13.8" y="13.8" width="3.2" height="3.2" rx="1"/>',
+ dots:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',
+ arch:'<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+ move:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M9 13h7m-2.5-2.5L16 13l-2.5 2.5"/>',
+ block:'<circle cx="12" cy="12" r="9"/><path d="m5.6 18.4 12.8-12.8"/>',
+ shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+ zoom:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/>',
+ open:'<path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"/><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"/>',
+ flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+ print:'<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>'
+};
+const ic=(n,c,s=22,w=1.9,fill)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill||'none'}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" style="display:block">${I[n].replaceAll('currentColor',c)}</svg>`;
+
+const S={
+ theme:'light',mode:'gmail',
+ msgs:[
+  {name:'Hiring Team',to:'to me',time:'11:06 AM',color:PAL[0],star:false,to2:'To: You',date:'Wed 12/16/2026 11:06 AM',ocolor:OP[0],more:true,text:'Hi Berkay,\nBefore making an offer, we would need a reference from your current manager.\nCould you share their contact details?'},
+  {name:'Berkay Alkan',to:'to Hiring Team',time:'11:22 AM',color:PAL[1],star:false,to2:'To: Hiring Team',date:'Wed 12/16/2026 11:22 AM',ocolor:OP[1],more:false,text:'Of course.\nWould you like me to tell him I am leaving before or after you decide to hire me?'}
+ ]
+};
+
+function card(){
+ if(S.mode==='outlook')return outlook();
+ const t=TH[S.theme],w=+$('#width').value||800,mh=+$('#minh').value||0;
+ const top=$('#showTop').checked,btns=$('#showBtns').checked;
+ const lab=$('#label').value.trim();
+ let h='';
+ if(top){
+  const ctr=[52,119,176,232,318,375,430,487,543,600],nm=['back','archive','spam','trash','mail','clock','task','folder','tag','more'];
+  h+=`<div class="sr">${ic('search',t.mu2,24,2)}<span>${esc($('#search').value)}</span></div>`;
+  h+=`<div class="tb">${ctr.map((c,i)=>`<div style="left:${c-12}px">${ic(nm[i],t.ic,24,1.8)}</div>`).join('')}<div class="dv" style="left:279px"></div></div>`;
+ }
+ h+=`<div class="sj"><h2>${esc($('#subject').value)}</h2>${lab?`<div class="chip">${esc(lab)}<span style="display:flex">${ic('x',t.mu,13,2.2)}</span></div>`:''}</div>`;
+ S.msgs.forEach((m,i)=>{
+  if(i)h+='<div class="hr"></div>';
+  const L=(m.name.trim()[0]||'?').toUpperCase();
+  const paras=m.text.split('\n').filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join('');
+  h+=`<div class="m"><div class="av" style="background:${esc(m.color)}">${esc(L)}</div><div class="mc"><div class="hd"><div class="who"><div class="nm">${esc(m.name)}</div><div class="to">${esc(m.to)}${ic('chev',t.mu,16,2)}</div></div><span class="tm">${esc(m.time)}</span><span class="ic">${ic('star',m.star?'#f4b400':t.mu,22,1.8,m.star?'#f4b400':'none')}</span><span class="ic" style="margin-left:20px">${ic('reply',t.mu,22,1.8)}</span><span class="ic" style="margin-left:19px">${ic('more',t.mu,22,1.8)}</span></div><div class="bd">${paras}</div></div></div>`;
+ });
+ if(btns)h+=`<div class="ft"><div class="pill">${ic('reply',t.mu,18,2)}Reply</div><div class="pill">${ic('fwd',t.mu,18,2)}Forward</div></div>`;
+ else h+='<div style="height:40px;flex:none"></div>';
+ const el=$('#card');el.className='gm';
+ el.style.cssText=`width:${w}px;min-height:${mh}px;--bg:${t.bg};--tx:${t.tx};--mu:${t.mu};--mu2:${t.mu2};--ln:${t.ln};--chip:${t.chip};--pill:${t.pill}`;
+ el.innerHTML=h;
+ fit();
+}
+function fit(){
+ const w=+$('#width').value||800,a=$('#wrap').clientWidth,z=Math.min(1,a/w);
+ $('#stage').style.zoom=z;$('#zl').textContent=Math.round(z*100)+'%';
+}
+function editor(){
+ $('#msgs').innerHTML=S.msgs.map((m,i)=>`<div class="msg"><div class="top"><span>Message ${i+1}</span><button class="btn sm" data-del="${i}">Remove</button></div>
+ <label>Sender name</label><input type="text" data-i="${i}" data-k="name" value="${esc(m.name)}">
+ <div class="row go"><div><label>"To" line</label><input type="text" data-i="${i}" data-k="to" value="${esc(m.to)}"></div><div><label>Time</label><input type="text" data-i="${i}" data-k="time" value="${esc(m.time)}"></div></div>
+ <div class="row oo"><div><label>"To" line</label><input type="text" data-i="${i}" data-k="to2" value="${esc(m.to2)}"></div><div><label>Date</label><input type="text" data-i="${i}" data-k="date" value="${esc(m.date)}"></div></div>
+ <div class="row go"><div><label>Avatar color</label><input type="color" data-i="${i}" data-k="color" value="${m.color}"></div><div class="chk" style="margin-top:24px"><input type="checkbox" data-i="${i}" data-k="star" ${m.star?'checked':''}><span>Starred</span></div></div>
+ <div class="row oo"><div><label>Avatar color</label><input type="color" data-i="${i}" data-k="ocolor" value="${m.ocolor}"></div><div class="chk" style="margin-top:24px"><input type="checkbox" data-i="${i}" data-k="more" ${m.more?'checked':''}><span>Show “…” button</span></div></div>
+ <label>Text (each line = new paragraph)</label><textarea data-i="${i}" data-k="text">${esc(m.text)}</textarea></div>`).join('');
+}
+document.addEventListener('input',e=>{
+ const d=e.target.dataset;
+ if(d&&d.k!==undefined){S.msgs[+d.i][d.k]=e.target.type==='checkbox'?e.target.checked:e.target.value}
+ card();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.del!==undefined){S.msgs.splice(+b.dataset.del,1);editor();card()}
+ if(b.parentElement.id==='plat')setMode(b.dataset.m);
+ if(b.parentElement.id==='theme'){S.theme=b.dataset.v;[...b.parentElement.children].forEach(x=>x.classList.toggle('on',x===b));card()}
+});
+$('#add').onclick=()=>{S.msgs.push({name:'First Last',to:'to me',time:'12:00 PM',color:PAL[S.msgs.length%PAL.length],star:false,to2:'To: You',date:'Wed 12/16/2026 12:00 PM',ocolor:OP[S.msgs.length%OP.length],more:false,text:'Hi,\n'});editor();card()};
+addEventListener('resize',fit);
+let cv=null;
+$('#shot').onclick=async()=>{
+ const b=$('#shot');b.disabled=true;b.textContent='Working…';
+ try{
+  await document.fonts.ready;
+  cv=await html2canvas($('#card'),{scale:2,backgroundColor:TH[S.theme].bg,useCORS:true,onclone:d=>{d.getElementById('stage').style.zoom=1}});
+  $('#img').src=cv.toDataURL('image/png');$('#md').classList.add('on');
+ }catch(err){$('#st').textContent='Screenshot failed: '+err.message;$('#md').classList.add('on')}
+ b.disabled=false;b.textContent='Create screenshot';
+};
+$('#cl').onclick=()=>$('#md').classList.remove('on');
+$('#cp').onclick=()=>{
+ copyImg(true);
+};
+const blobOf=()=>new Promise(r=>cv.toBlob(r,'image/png'));
+async function copyImg(ui){
+ let ok=false;
+ try{await navigator.clipboard.write([new ClipboardItem({'image/png':blobOf()})]);ok=true}catch(e){}
+ if(ui)$('#cp').textContent=ok?'Copied ✓':'Copy not available – save the image instead';
+ return ok;
+}
+const TXT='Check this out';
+const P=[
+ ['WhatsApp','#25D366','https://wa.me/?text='+encodeURIComponent(TXT)],
+ ['LinkedIn','#0A66C2','https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(TXT)],
+ ['Facebook','#1877F2','https://www.facebook.com/'],
+ ['Instagram','#E1306C','https://www.instagram.com/'],
+ ['X','#111111','https://twitter.com/intent/tweet?text='+encodeURIComponent(TXT)],
+ ['Telegram','#26A5E4','https://t.me/share/url?url=%20&text='+encodeURIComponent(TXT)],
+ ['Reddit','#FF4500','https://www.reddit.com/submit'],
+ ['Email','#5f6368','mailto:?subject='+encodeURIComponent('Screenshot')+'&body='+encodeURIComponent(TXT)]
+];
+$('#sh').innerHTML=P.map((p,i)=>`<button data-p="${i}" style="background:${p[1]}">${p[0]}</button>`).join('');
+$('#sh').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const p=P[+b.dataset.p],cp=copyImg(false);
+ window.open(p[2],'_blank','noopener');
+ const ok=await cp;
+ $('#st').textContent=(ok?'Image copied. Paste it (Ctrl/Cmd+V) into your '+p[0]+' post.':'Couldn’t copy automatically. Save the image (right-click or long-press), then attach it in '+p[0]+'.')+(p[0]==='Instagram'?' Instagram has no web posting link – on your phone, use “Share…” and pick Instagram.':'');
+};
+if(!navigator.canShare)$('#nat').style.display='none';
+$('#nat').onclick=async()=>{
+ try{
+  const f=new File([await blobOf()],'gmail-screenshot.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});
+  else $('#st').textContent='Your browser can’t share images directly. Use the buttons below instead.';
+ }catch(e){if(e.name!=='AbortError')$('#st').textContent='Sharing isn’t available here. Use the buttons below instead.'}
+};
+const OT={
+ light:{bg:'#f5f5f5',cd:'#ffffff',tx:'#242424',mu:'#424242',ln:'#d1d1d1',pu:'#8e2a98',bl:'#2b7fd4',ap:'#0f6cbd',ch:'#e1edfa',n:'#424242',gr:'#107c10',yl:'#b8930b',rd:'#b10e1c',fl:'#c4314b',hl:'#ebebeb',ul:'#0f6cbd',hr:'#a6a6a6',sh:'0 0 2px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.14)'},
+ dark:{bg:'#1f1f1f',cd:'#292929',tx:'#ffffff',mu:'#d6d6d6',ln:'#525252',pu:'#d99ce0',bl:'#479ef5',ap:'#479ef5',ch:'#2a3a4d',n:'#d6d6d6',gr:'#92c353',yl:'#e0b100',rd:'#f1707b',fl:'#f1707b',hl:'#3d3d3d',ul:'#479ef5',hr:'#6b6b6b',sh:'0 0 2px rgba(0,0,0,.24),0 2px 4px rgba(0,0,0,.28)'}
+};
+const ini=n=>{const w=n.replace(/[^\p{L}\s]/gu,'').trim().split(/\s+/).filter(Boolean);return((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase()};
+const dk=h=>{const n=parseInt(h.slice(1),16);return '#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*.28).toString(16).padStart(2,'0')).join('')};
+const RB=[['trash',38,'n'],['arch',158,'gr'],['move',260,'ap'],['block',397,'yl'],['shield',437,'rd'],['replyall',488,'pu'],['zoom',563,'n'],['open',665,'n'],['tag',705,'n'],['flag',763,'fl'],['print',838,'n'],['apps',889,'n'],['dots',940,'n']];
+function outlook(){
+ const t=OT[S.theme==='light'?'light':'dark'],w=+$('#width').value||1180,mh=+$('#minh').value||0,btns=$('#showBtns').checked,top=$('#showTop').checked;
+ const el=document.getElementById('card'),L=$('#newest').checked?[...S.msgs].reverse():[...S.msgs],m=L[0],k=Math.max(.5,(+$('#zoomo').value||110)/100);
+ if(!m){el.innerHTML='';return}
+ const P=s=>s.split('\n').filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join('');
+ let h='';
+ if(top){
+  h+='<div class="tabs"><span style="left:31px">File</span><span style="left:83px;font-weight:600">Message</span><u></u></div><div class="rb"><span class="hl"></span>';
+  RB.forEach(a=>h+=`<i style="left:${a[1]-25}px">${ic(a[0],t[a[2]],24,1.6)}</i>`);
+  [[56,'Delete'],[176,'Archive'],[277,'Move to'],[582,'Zoom']].forEach(a=>h+=`<span class="rt" style="left:${a[0]-13}px">${a[1]}</span>`);
+  [123,354,517,730,792].forEach(x=>h+=`<i style="left:${x-20}px;top:18px">${ic('chev',t.mu,14,1.6)}</i>`);
+  [372,462,539,640,813,863,915,966].forEach(x=>h+=`<b style="left:${x-13}px"></b>`);
+  h+=`<i style="right:15px;top:18px">${ic('chev',t.mu,14,1.6)}</i></div>`;
+ }
+ h+=`<div class="sj"${top?' style="padding:30px 0 23px 34px"':''}>${esc($('#subject').value)}</div>`;
+ L.forEach((m,i)=>{
+ h+=`<div class="cdw"><div class="cd${m.more||(btns&&i===L.length-1)?' f':''}"><div class="oa" style="background:${esc(m.ocolor)};color:${dk(m.ocolor)}">${esc(ini(m.name))}</div><div class="nm2">${esc(m.name)}</div><div class="ot">${esc(m.to2)}</div><div class="od">${esc(m.date)}</div>`;
+ h+=[['reply',227,t.pu],['replyall',186,t.pu],['fwd',147,t.bl]].map(a=>`<i style="right:${a[1]-12}px">${ic(a[0],a[2],24,1.6)}</i>`).join('');
+ h+=[['apps',89,t.ap],['dots',34,t.tx]].map(a=>`<i style="right:${a[1]-12}px">${ic(a[0],a[2],24,1.6)}</i>`).join('')+'<b class="vd" style="right:115px"></b><b class="vd" style="right:61px"></b>';
+ h+=`<div class="ob2">${P(m.text)}</div>`;
+ h+=m.more?'<div class="mo"><u></u><u></u><u></u></div>':'';
+ if(btns&&i===L.length-1)h+=`<div class="bt"><div class="pb">${ic('reply',t.pu,20,1.6)}Reply</div><div class="pb">${ic('fwd',t.bl,20,1.6)}Forward</div></div>`;
+ h+='</div></div>';
+ });
+ el.className='ol';
+ el.style.cssText=`width:${w}px;min-height:${mh}px;--bg:${t.bg};--cd:${t.cd};--tx:${t.tx};--mu:${t.mu};--ln:${t.ln};--ch:${t.ch};--hr:${t.hr};--hl:${t.hl};--ul:${t.ul};--sh:${t.sh}`;
+ el.innerHTML=h;
+ $('#stage').style.zoom=1;
+ el.querySelectorAll('.cdw').forEach(cw=>{const cd=cw.firstChild;cd.style.cssText=`width:${(w-46)/k}px;transform:scale(${k});transform-origin:0 0`;cw.style.height=cd.offsetHeight*k+'px';cw.style.marginBottom=13*k+'px'});
+ fit();
+}
+function setMode(m){
+ S.mode=m;document.body.className='m-'+m;
+ [...$('#plat').children].forEach(x=>x.classList.toggle('on',x.dataset.m===m));
+ $('#width').value=m==='gmail'?800:1015;$('#showTop').checked=m==='gmail';$('#minh').value=m==='gmail'?1000:0;
+ if(m==='outlook'&&S.theme==='classic')S.theme='dark';
+ [...$('#theme').children].forEach(x=>x.classList.toggle('on',x.dataset.v===S.theme));
+ card();
+}
+editor();card();
+</script>
+</body>
+</html>
